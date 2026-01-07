@@ -47,6 +47,12 @@ class _MyAppState extends State<MyApp> {
         });
       }
     });
+
+    Future.delayed(Duration(seconds: 5), () async {
+      await _iminScalePlugin.cancelGetData();
+      await Future.delayed(Duration(seconds: 3));
+      await _iminScalePlugin.disconnectService();
+    });
   }
 
   @override

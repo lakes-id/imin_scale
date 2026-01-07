@@ -2,6 +2,7 @@ package com.example.imin_scale
 
 import android.os.Handler
 import android.os.Looper
+import android.util.Log
 import com.imin.scalelibrary.ScaleManager
 import com.imin.scalelibrary.ScaleResult
 import io.flutter.embedding.engine.plugins.FlutterPlugin
@@ -130,19 +131,33 @@ class IminScalePlugin :
             }
 
             "disconnectService" -> {
-                if (scaleManager != null && serviceConnected) {
-                    scaleManager!!.cancelGetData()
-                    scaleManager!!.disconnectService()
-                    result.success(true)
+                if (scaleManager != null) {
+                    try {
+                        scaleManager!!.cancelGetData()
+                    } catch (e: Throwable) {
+                        Log.e("ScaleManager", "cancelGetData: failed ${e.message}")
+                    }
+                    try {
+                        scaleManager!!.disconnectService()
+                        result.success(true)
+                    } catch (e: Throwable) {
+                        Log.e("ScaleManager", "disconnectService: failed")
+                        result.success(false)
+                    }
                 } else {
                     result.success(false)
                 }
             }
 
             "cancelGetData" -> {
-                if (scaleManager != null && serviceConnected) {
-                    scaleManager!!.cancelGetData()
-                    result.success(true)
+                if (scaleManager != null) {
+                    try {
+                        scaleManager!!.cancelGetData()
+                        result.success(true)
+                    } catch (e: Throwable) {
+                        Log.e("ScaleManager", "cancelGetData: failed ${e.message}")
+                        result.success(false)
+                    }
                 } else {
                     result.success(false)
                 }
